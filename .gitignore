@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+demo_media/
+*.wav
+*.mp4
+*.m4a
+*.mov
+*.mkv
+*.webm
+comparison.json
+report.json
