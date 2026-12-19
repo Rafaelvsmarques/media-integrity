@@ -79,6 +79,7 @@ def snapshot(source: Path, destination: Path, demuxer: str) -> tuple[str, int]:
                     raise MediaError("Input exceeded size limit during reading.")
                 hasher.update(chunk)
                 output.write(chunk)
+            # Compare o estado do arquivo antes e depois da cópia para detectar alterações durante a leitura.
             after = os.fstat(raw.fileno())
             if copied != before.st_size or stamp(before) != stamp(after) or stamp(before) != stamp(source.lstat()):
                 raise MediaError("Source changed during reading; retry with a stable copy.")
